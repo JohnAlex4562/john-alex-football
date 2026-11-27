@@ -280,7 +280,53 @@ async function loadLiveScores() {
     console.error(error);
   }
 }
+ async function loadFootballNews() {
+  const card = document.getElementById("footballNewsList");
+  if (!card) return;
 
+  card.textContent = "Loading latest football news...";
+
+  try {
+    const response = await fetch(
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent("https://feeds.bbci.co.uk/sport/football/rss.xml")
+    );
+
+    if (!response.ok) throw new Error("News feed unavailable");
+
+    const xml = await response.text();
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const articles = [...doc.querySelectorAll("item")].slice(0, 10);
+
+    card.innerHTML = "";
+
+    articles.forEach(article => {
+      const title = article.querySelector("title")?.textContent;
+      const link = article.querySelector("link")?.textContent;
+
+      if (!title || !link) return;
+
+      const item = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = title;
+      item.appendChild(a);
+      card.appendChild(item);
+    });
+
+    if (!card.children.length) {
+      card.textContent = "No news available right now.";
+    }
+  } catch (error) {
+    card.textContent = "Unable to load football news. Please try again later.";
+    console.error(error);
+  }
+}
+
+loadFootballNews();
+setInterval(loadFootballNews, 300000);
 loadLiveScores();
 setInterval(loadLiveScores, 60000);
 loadFootballResults();
