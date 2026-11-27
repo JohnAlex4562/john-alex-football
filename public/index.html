@@ -218,7 +218,13 @@ async function loadUpcomingFixtures() {
       teams.textContent = match.home + " vs " + match.away;
 
       const time = document.createElement("p");
-      time.textContent = match.time || "Upcoming";
+      time.textContent = match.time
+  ? new Date(match.time).toLocaleString("en-NG", {
+      timeZone: "Africa/Lagos",
+      dateStyle: "medium",
+      timeStyle: "short"
+    }) 
+    : "Upcoming";
 
       item.append(league, teams, time);
       card.appendChild(item);
