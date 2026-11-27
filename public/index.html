@@ -129,5 +129,61 @@ nav{justify-content:center;gap:14px}
 <p>Football information and analysis platform.</p>
 </footer>
 
+<script>
+async function loadFootballResults() {
+  const section = document.getElementById("results");
+  if (!section) return;
+
+  const card = section.querySelector(".card");
+  if (!card) return;
+
+  card.innerHTML = "Loading football results...";
+
+  try {
+    const response = await fetch(
+      "https://sportscore.com/api/widget/matches/?sport=football&limit=10"
+    );
+
+    if (!response.ok) throw new Error("Unable to load matches");
+
+    const data = await response.json();
+    const matches = data.matches || [];
+
+    card.innerHTML = "";
+
+    if (!matches.length) {
+      card.textContent = "No recent matches available.";
+      return;
+    }
+
+    matches.forEach(match => {
+      const item = document.createElement("div");
+      item.style.cssText =
+        "padding:14px;margin:10px 0;background:#f1f5fb;border-radius:10px;color:#071b38";
+
+      const competition = document.createElement("small");
+      competition.textContent = match.competition || "Football";
+
+      const teams = document.createElement("h3");
+      teams.textContent =
+        `${match.home} ${match.home_score ?? "-"} - ${match.away_score ?? "-"} ${match.away}`;
+
+      const status = document.createElement("p");
+      status.textContent = match.status_text || match.status || "";
+
+      item.append(competition, teams, status);
+      card.appendChild(item);
+    });
+
+  } catch (error) {
+    card.textContent = "Football results could not load. Please try again.";
+    console.error(error);
+  }
+}
+
+loadFootballResults();
+setInterval(loadFootballResults, 60000);
+</script>
+
 </body>
 </html>
