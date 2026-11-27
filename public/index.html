@@ -192,9 +192,10 @@ async function loadUpcomingFixtures() {
   card.textContent = "Loading upcoming fixtures...";
 
   try {
-    const response = await fetch(
-      "https://sportscore.com/api/widget/matches/?sport=football&limit=50"
-    );
+const response = await fetch(
+"https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-11-28&status=upcoming&limit=100"
+);
+  
 
     if (!response.ok) throw new Error("Unable to load fixtures");
 
