@@ -271,7 +271,9 @@ async function loadLiveScores() {
     const data = await response.json();
     const matches = (data.matches || []).filter(match =>
       match.status === "live" ||
-      match.status === "in_progress"
+match.status === "in_progress" ||
+match.status === "1H" ||
+match.status === "2H"
     );
 
     card.innerHTML = "";
