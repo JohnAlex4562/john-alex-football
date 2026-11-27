@@ -180,6 +180,59 @@ async function loadFootballResults() {
   }
 }
 
+async function loadUpcomingFixtures() {
+  const card = document.getElementById("upcomingFixturesList");
+  if (!card) return;
+
+  card.textContent = "Loading upcoming fixtures...";
+
+  try {
+    const response = await fetch(
+      "https://sportscore.com/api/widget/matches/?sport=football&limit=50"
+    );
+
+    if (!response.ok) throw new Error("Unable to load fixtures");
+
+    const data = await response.json();
+
+    const matches = (data.matches || []).filter(
+      match => match.status === "upcoming"
+    );
+
+    card.innerHTML = "";
+
+    if (!matches.length) {
+      card.textContent = "No upcoming fixtures available.";
+      return;
+    }
+
+    matches.forEach(match => {
+      const item = document.createElement("div");
+      item.style.cssText =
+        "padding:14px;margin:10px 0;background:#f1f5fb;border-radius:10px;";
+
+      const league = document.createElement("small");
+      league.textContent = match.competition || "Football";
+
+      const teams = document.createElement("h3");
+      teams.textContent = match.home + " vs " + match.away;
+
+      const time = document.createElement("p");
+      time.textContent = match.time || "Upcoming";
+
+      item.append(league, teams, time);
+      card.appendChild(item);
+    });
+
+  } catch (error) {
+    card.textContent = "Unable to load upcoming fixtures.";
+    console.error(error);
+  }
+}
+
+loadUpcomingFixtures();
+setInterval(loadUpcomingFixtures, 60000);
+
 loadFootballResults();
 setInterval(loadFootballResults, 60000);
 </script>
