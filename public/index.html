@@ -192,9 +192,12 @@ const response = await fetch(
     if (!response.ok) throw new Error("Unable to load fixtures");
 
     const data = await response.json();
-
+const selectedLeague = document.getElementById("leagueFilter")?.value || "all";
     const matches = (data.matches || []).filter(
-      match => match.status === "upcoming"
+      match =>
+  match.status === "upcoming" &&
+  (selectedLeague === "all" ||
+   (match.competition || "").toLowerCase().includes(selectedLeague.toLowerCase()))
     );
 
     card.innerHTML = "";
@@ -233,8 +236,8 @@ const response = await fetch(
     console.error(error);
   }
 }
- 
-loadUpcomingFixtures();
+document.getElementById("leagueFilter").addEventListener("change", loadUpcomingFixtures); 
+ loadUpcomingFixtures();
 setInterval(loadUpcomingFixtures, 60000);
 async function loadLiveScores() {
   const card = document.getElementById("liveScoresList");
