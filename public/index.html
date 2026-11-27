@@ -287,21 +287,15 @@ async function loadLiveScores() {
   card.textContent = "Loading latest football news...";
 
   try {
-    const proxyUrl =
-  "https://api.allorigins.win/get?url=" +
-  encodeURIComponent("https://feeds.bbci.co.uk/sport/football/rss.xml");
+    const response = await fetch(
+      "https://proxy.cors.dev/https://feeds.bbci.co.uk/sport/football/rss.xml"
+    );
 
-const response = await fetch(proxyUrl);
+    if (!response.ok) throw new Error("News feed unavailable");
 
-if (!response.ok) throw new Error("News feed unavailable");
-
-const data = await response.json();
-
-if (!data.contents) throw new Error("Empty news feed");
-
-const doc = new DOMParser().parseFromString(data.contents, "text/xml");
-
-const articles = [...doc.querySelectorAll("item")].slice(0, 10);
+    const xml = await response.text();
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const articles = [...doc.querySelectorAll("item")].slice(0, 10);
 
     card.innerHTML = "";
 
@@ -328,8 +322,7 @@ const articles = [...doc.querySelectorAll("item")].slice(0, 10);
     card.textContent = "Unable to load football news. Please try again later.";
     console.error(error);
   }
-}
-
+ }
 loadFootballNews();
 setInterval(loadFootballNews, 300000);
 loadLiveScores();
