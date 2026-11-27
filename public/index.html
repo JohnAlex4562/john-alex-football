@@ -102,6 +102,13 @@ nav{justify-content:center;gap:14px}
 </div>
 </section>
 
+<section id="live-scores" style="margin-top:45px">
+  <h2 class="section-title">Live Football Scores</h2>
+  <div class="card" id="liveScoresList">
+    Loading live scores...
+  </div>
+</section>
+
 <section id="results" style="margin-top:45px">
 <h2 class="section-title">Latest Results</h2>
 <div class="card">
@@ -131,7 +138,7 @@ nav{justify-content:center;gap:14px}
 
 <script>
 async function loadFootballResults() {
-  const section = document.getElementById("results");
+  const section = document.getElementById("live-scores"); 
   if (!section) return;
 
   const card = section.querySelector(".card");
