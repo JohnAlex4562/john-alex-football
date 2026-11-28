@@ -227,13 +227,13 @@ teams.style.justifyContent = "space-between";
 
 const homeLogo = document.createElement("img");
 homeLogo.src = match.home_logo || match.country_logo || "";
-homeLogo.style.width = "30px";
+homeLogo.style.cssText = "width:30px;height:30px;object-fit:contain;display:block;";
 homeLogo.style.height = "30px";
 homeLogo.style.objectFit = "contain";
 
 const awayLogo = document.createElement("img");
 awayLogo.src = match.away_logo || "";
-awayLogo.style.width = "30px";
+awayLogo.style.cssText = "width:30px;height:30px;object-fit:contain;display:block;";
 awayLogo.style.height = "30px";
 awayLogo.style.objectFit = "contain";
 
