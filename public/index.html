@@ -180,25 +180,28 @@ async function loadFootballResults() {
 async function loadUpcomingFixtures() {
   const card = document.getElementById("upcomingFixturesList");
   if (!card) return;
-
+const selectedLeague = document.getElementById("leagueFilter")?.value || "all";
   card.textContent = "Loading upcoming fixtures...";
-
+const competitionSlugs = {
+  "Premier League": "premier-league",
+  "LaLiga": "la-liga",
+  "Champions League": "uefa-champions-league",
+  "Serie A": "serie-a",
+  "Bundesliga": "bundesliga",
+  "Ligue 1": "ligue-1"
+};
   try {
 const response = await fetch(
-"https://sportscore.com/api/v1/fixtures/?sport=football&date=2026-11-28&status=upcoming&limit=100"
-);
-  
+"https://sportscore.com/api/v1/fixtures/?sport=football&date=" + new Date().toISOString().slice(0,10) + "&status=upcoming" + (selectedLeague === "all" ? "" : "&competition=" + competitionSlugs[selectedLeague]) + "&limit=100"
+);  
 
     if (!response.ok) throw new Error("Unable to load fixtures");
 
     const data = await response.json();
-const selectedLeague = document.getElementById("leagueFilter")?.value || "all";
+
     const matches = (data.matches || []).filter(
-      match =>
-  match.status === "upcoming" &&
-  (selectedLeague === "all" ||
-   (match.competition || "").toLowerCase().includes(selectedLeague.toLowerCase()))
-    );
+  match => match.status === "upcoming"
+);
 
     card.innerHTML = "";
 
