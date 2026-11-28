@@ -160,9 +160,27 @@ async function loadFootballResults() {
       const competition = document.createElement("small");
       competition.textContent = match.competition || "Football";
 
-      const teams = document.createElement("h3");
-      teams.textContent =
-        `${match.home} ${match.home_score ?? "-"} - ${match.away_score ?? "-"} ${match.away}`;
+      const teams = document.createElement("div");
+teams.style.cssText = "display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;";
+
+const homeLogo = document.createElement("img");
+homeLogo.alt = match.home;
+homeLogo.style.cssText = "width:28px;height:28px;object-fit:contain;";
+getTeamBadge(match.home).then(url => {
+    if (url) homeLogo.src = url;
+});
+
+const score = document.createElement("span");
+score.textContent = `${match.home} ${match.home_score ?? "-"} - ${match.away_score ?? "-"} ${match.away}`;
+
+const awayLogo = document.createElement("img");
+awayLogo.alt = match.away;
+awayLogo.style.cssText = "width:28px;height:28px;object-fit:contain;";
+getTeamBadge(match.away).then(url => {
+    if (url) awayLogo.src = url;
+});
+
+teams.append(homeLogo, score, awayLogo);
 
       const status = document.createElement("p");
       status.textContent = match.status_text || match.status || "";
