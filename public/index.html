@@ -176,7 +176,24 @@ async function loadFootballResults() {
     console.error(error);
   }
 }
+const teamBadgeCache = {};
 
+async function getTeamBadge(teamName) {
+  if (teamBadgeCache[teamName]) return teamBadgeCache[teamName];
+
+  try {
+    const response = await fetch(
+      "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=" +
+      encodeURIComponent(teamName)
+    );
+    const data = await response.json();
+    const badge = data.teams?.[0]?.strBadge || "";
+    teamBadgeCache[teamName] = badge;
+    return badge;
+  } catch (error) {
+    return "";
+  }
+  }
 async function loadUpcomingFixtures() {
   const card = document.getElementById("upcomingFixturesList");
   if (!card) return;
@@ -231,11 +248,13 @@ homeLogo.style.cssText = "width:30px;height:30px;object-fit:contain;display:bloc
 homeLogo.style.height = "30px";
 homeLogo.style.objectFit = "contain";
 
+const homeLogo = document.createElement("img");
+homeLogo.style.cssText = "width:30px;height:30px;object-fit:contain;";
+homeLogo.src = await getTeamBadge(match.home);
+
 const awayLogo = document.createElement("img");
-awayLogo.src = match.away_logo || "";
-awayLogo.style.cssText = "width:30px;height:30px;object-fit:contain;display:block;";
-awayLogo.style.height = "30px";
-awayLogo.style.objectFit = "contain";
+awayLogo.style.cssText = "width:30px;height:30px;object-fit:contain;";
+awayLogo.src = await getTeamBadge(match.away);
 
 const teamNames = document.createElement("span");
 teamNames.textContent = match.home + " vs " + match.away;
