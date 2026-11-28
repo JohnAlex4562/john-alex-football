@@ -199,8 +199,10 @@ const response = await fetch(
 
     const data = await response.json();
 
-    const matches = (data.matches || []).filter(
-  match => match.status === "upcoming"
+    const matches = (data.matches || []).filter(match =>
+  match.status === "upcoming" &&
+  (selectedLeague === "all" ||
+   match.competition_slug === competitionSlugs[selectedLeague])
 );
 
     card.innerHTML = "";
@@ -219,7 +221,26 @@ const response = await fetch(
       league.textContent = match.competition || "Football";
 
       const teams = document.createElement("h3");
-      teams.textContent = match.home + " vs " + match.away;
+teams.style.display = "flex";
+teams.style.alignItems = "center";
+teams.style.justifyContent = "space-between";
+
+const homeLogo = document.createElement("img");
+homeLogo.src = match.home_logo || "";
+homeLogo.style.width = "30px";
+homeLogo.style.height = "30px";
+homeLogo.style.objectFit = "contain";
+
+const awayLogo = document.createElement("img");
+awayLogo.src = match.away_logo || "";
+awayLogo.style.width = "30px";
+awayLogo.style.height = "30px";
+awayLogo.style.objectFit = "contain";
+
+const teamNames = document.createElement("span");
+teamNames.textContent = match.home + " vs " + match.away;
+
+teams.append(homeLogo, teamNames, awayLogo);
 
       const time = document.createElement("p");
       time.textContent = match.time
