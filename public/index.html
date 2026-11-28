@@ -229,7 +229,7 @@ const response = await fetch(
       return;
     }
 
-    matches.forEach(match => {
+    for (const match of matches) {
       const item = document.createElement("div");
       item.style.cssText =
         "padding:14px;margin:10px 0;background:#f1f5fb;border-radius:10px;";
