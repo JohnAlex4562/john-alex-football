@@ -226,7 +226,7 @@ teams.style.alignItems = "center";
 teams.style.justifyContent = "space-between";
 
 const homeLogo = document.createElement("img");
-homeLogo.src = match.home_logo || "";
+homeLogo.src = match.home_logo || match.country_logo || "";
 homeLogo.style.width = "30px";
 homeLogo.style.height = "30px";
 homeLogo.style.objectFit = "contain";
