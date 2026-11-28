@@ -271,11 +271,15 @@ match.status === "2H"
     }
 
     matches.forEach(match => {
-      const item = document.createElement("p");
-      item.textContent =
-        `${match.home} ${match.home_score ?? 0} - ${match.away_score ?? 0} ${match.away}`;
-      card.appendChild(item);
-    });
+  const item = document.createElement("p");
+  item.textContent =
+    "🔴 LIVE " + match.live_minute + "' | " +
+    match.home + " " + match.home_score +
+    " - " + match.away_score + " " + match.away +
+    " (" + match.status_text + ")";
+  card.appendChild(item);
+});
+
   } catch (error) {
     card.textContent = "Unable to load live scores.";
     console.error(error);
